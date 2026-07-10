@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가구·매트리스 업계 SCM 전략 벤치마크</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --bg:#14171c;
+    --bg-card:#1b1f26;
+    --bg-card-hi:#232833;
+    --border:#2a3038;
+    --text:#edeae3;
+    --text-muted:#9aa1ac;
+    --text-dim:#6b727d;
+    --gold:#e8b54d;
+    --teal:#6fa8a0;
+    --rose:#c97b84;
+    --green:#7fb88f;
+    --yellow:#d9a441;
+    --red:#c9756f;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:#14171c;}
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+  }
+  .serif{ font-family:'Noto Serif KR', serif; }
+
+  /* ---------- top nav ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(20,23,28,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 32px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+  }
+  .topnav .brand{ color:var(--text-muted); letter-spacing:0.05em;}
+  .topnav .brand b{ color:var(--gold); }
+  .topnav nav{ display:flex; gap:22px; }
+  .topnav a{ color:var(--text-muted); text-decoration:none; transition:color .15s; }
+  .topnav a:hover{ color:var(--gold); }
+
+  /* ---------- hero ---------- */
+  .hero{
+    max-width:920px; margin:0 auto;
+    padding:88px 32px 56px;
+  }
+  .hero .eyebrow{ display:block; margin-bottom:18px; }
+  .hero h1{
+    font-size:44px; line-height:1.28; margin:0 0 22px;
+    font-weight:700; letter-spacing:-0.01em;
+  }
+  .hero h1 span{ color:var(--gold); }
+  .hero p.lead{
+    font-size:16.5px; color:var(--text-muted); max-width:640px; margin:0 0 30px;
+  }
+  .hero .bluf{
+    border-left:2px solid var(--gold);
+    padding:14px 20px;
+    background:var(--bg-card);
+    border-radius:0 8px 8px 0;
+    font-size:14.5px;
+    color:var(--text);
+    max-width:660px;
+  }
+  .hero .bluf b{ color:var(--gold); font-weight:600; }
+
+  section{ max-width:920px; margin:0 auto; padding:64px 32px; }
+  section + section{ border-top:1px solid var(--border); }
+
+  .section-head{ margin-bottom:36px; }
+  .section-head .eyebrow{ margin-bottom:10px; display:block; }
+  .section-head h2{ font-size:27px; margin:0 0 10px; font-weight:700; }
+  .section-head p{ color:var(--text-muted); font-size:14.5px; margin:0; max-width:600px; }
+
+  /* ---------- trend cards ---------- */
+  .card-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  }
+  .tcard{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:22px 22px 18px;
+    transition:border-color .15s, background .15s;
+  }
+  .tcard:hover{ border-color:#3a4250; background:var(--bg-card-hi); }
+  .tcard .tag{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px;
+    color:var(--teal); letter-spacing:0.08em; margin-bottom:10px; display:block;
+  }
+  .tcard h3{ font-size:16.5px; margin:0 0 8px; font-weight:600; }
+  .tcard p.summary{ font-size:13.5px; color:var(--text-muted); margin:0 0 12px; }
+  details{ font-size:13.5px; }
+  details summary{
+    cursor:pointer; color:var(--gold); font-weight:500;
+    list-style:none; display:flex; align-items:center; gap:6px;
+    font-size:12.5px; font-family:'JetBrains Mono', monospace;
+  }
+  details summary::-webkit-details-marker{ display:none; }
+  details summary::before{ content:'+'; font-size:15px; }
+  details[open] summary::before{ content:'−'; }
+  details[open] summary{ margin-bottom:10px; }
+  details p{ color:var(--text); font-size:13.5px; margin:0; padding-left:2px; border-left:2px solid var(--border); padding-left:12px; }
+
+  /* ---------- benchmark blocks ---------- */
+  .bm-block{ margin-bottom:56px; }
+  .bm-block:last-child{ margin-bottom:0; }
+  .bm-head{ display:flex; align-items:baseline; gap:12px; margin-bottom:14px; }
+  .bm-num{ font-family:'JetBrains Mono', monospace; color:var(--gold); font-size:13px; }
+  .bm-head h3{ font-size:18px; margin:0; font-weight:700; }
+  .bm-desc{ font-size:14px; color:var(--text-muted); max-width:640px; margin:0 0 20px; }
+  .diagram-frame{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+    padding:24px; overflow-x:auto;
+  }
+
+  /* ---------- CODP diagram ---------- */
+  .codp-flow{ display:flex; align-items:center; gap:0; min-width:640px; }
+  .codp-box{
+    flex:1; text-align:center; padding:14px 10px; border-radius:8px;
+    font-size:12.5px; border:1px solid var(--border); background:#181c22;
+  }
+  .codp-box .label{ font-weight:600; margin-bottom:4px; }
+  .codp-box .sub{ color:var(--text-dim); font-size:11px; }
+  .codp-arrow{ color:var(--text-dim); font-size:16px; padding:0 8px; }
+  .codp-box.buffer{ border-color:var(--teal); background:rgba(111,168,160,0.08); }
+  .codp-box.custom{ border-color:var(--gold); background:rgba(232,181,77,0.07); }
+  .codp-markers{ display:flex; min-width:640px; margin-top:10px; font-size:11px; font-family:'JetBrains Mono', monospace;}
+  .marker{ flex:1; text-align:center; }
+  .marker.current{ color:var(--rose); }
+  .marker.proposed{ color:var(--gold); }
+
+  /* ---------- DDMRP buffer bar ---------- */
+  .ddmrp-bar{ display:flex; height:34px; border-radius:6px; overflow:hidden; min-width:520px; }
+  .ddmrp-bar div{ display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#14171c; }
+  .zone-red{ background:var(--red); width:25%; }
+  .zone-yellow{ background:var(--yellow); width:30%; }
+  .zone-green{ background:var(--green); width:45%; }
+  .ddmrp-caption{ display:flex; justify-content:space-between; margin-top:8px; font-size:11.5px; color:var(--text-muted); min-width:520px; font-family:'JetBrains Mono', monospace;}
+
+  /* ---------- push/pull compare ---------- */
+  .pp-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; min-width:560px; }
+  .pp-col{ padding:16px; border-radius:8px; border:1px solid var(--border); background:#181c22; }
+  .pp-col h4{ margin:0 0 8px; font-size:13.5px; }
+  .pp-col.push h4{ color:var(--rose); }
+  .pp-col.pull h4{ color:var(--teal); }
+  .pp-col p{ font-size:12.5px; color:var(--text-muted); margin:0; }
+
+  /* ---------- quadrant chart ---------- */
+  .quad-wrap{ background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+  .quad-legend{ display:flex; gap:18px; flex-wrap:wrap; margin-top:14px; font-size:12px; color:var(--text-muted); }
+  .quad-legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+
+  /* ---------- mapping table ---------- */
+  table.map-table{ width:100%; border-collapse:collapse; font-size:13px; }
+  table.map-table th{
+    text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px;
+    color:var(--text-dim); text-transform:uppercase; letter-spacing:0.06em;
+    padding:10px 14px; border-bottom:1px solid var(--border);
+  }
+  table.map-table td{
+    padding:16px 14px; border-bottom:1px solid var(--border); vertical-align:top;
+  }
+  table.map-table tr:last-child td{ border-bottom:none; }
+  table.map-table td.bench{ color:var(--teal); font-weight:600; width:22%; }
+  table.map-table td.now{ color:var(--text-muted); width:34%; }
+  table.map-table td.next{ width:44%; }
+  .table-scroll{ overflow-x:auto; }
+  table.map-table{ min-width:640px; }
+
+  /* ---------- beyond-inventory section ---------- */
+  .lens-shift{
+    border-left:2px solid var(--rose);
+    padding:14px 20px;
+    background:var(--bg-card);
+    border-radius:0 8px 8px 0;
+    font-size:14px;
+    color:var(--text);
+    margin-bottom:32px;
+  }
+  .lens-shift b{ color:var(--rose); font-weight:600; }
+  .tcard .tag.rose{ color:var(--rose); }
+
+  .eq-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+    padding:20px 24px; margin:18px 0 0; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+  }
+  .eq-card .eq{
+    font-family:'JetBrains Mono', monospace; font-size:15px; color:var(--gold);
+    white-space:nowrap;
+  }
+  .eq-card .eq-note{ font-size:12.5px; color:var(--text-muted); }
+
+  .seg-matrix{ margin-top:18px; }
+
+  footer{
+    max-width:920px; margin:0 auto; padding:40px 32px 80px;
+    color:var(--text-dim); font-size:12px; font-family:'JetBrains Mono', monospace;
+    display:flex; justify-content:space-between; border-top:1px solid var(--border);
+  }
+
+  @media (max-width:720px){
+    .card-grid{ grid-template-columns:1fr; }
+    .hero h1{ font-size:32px; }
+    .topnav nav{ display:none; }
+    section{ padding:48px 20px; }
+    .hero{ padding:64px 20px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+  <div class="brand">SLOWBED SCM · <b>2027 사업계획 참고자료</b></div>
+  <nav>
+    <a href="#trends">업계 흐름</a>
+    <a href="#benchmark">벤치마크</a>
+    <a href="#priority">우선순위</a>
+    <a href="#mapping">매핑</a>
+    <a href="#beyond">재고 너머</a>
+  </nav>
+</div>
+
+<div class="hero">
+  <span class="eyebrow">Furniture &amp; Mattress Industry · SCM Reference</span>
+  <h1 class="serif">가구·매트리스 업계는<br>지금 <span>재고를 쌓는 방식</span>에서<br><span>재고를 흘리는 방식</span>으로 이동 중</h1>
+  <p class="lead">2027 사업계획 초안을 짜기 전에 참고할 업계 트렌드, 타업계 벤치마크, 그리고 슬로우베드가 이미 하고 있는 것과의 접점을 정리했습니다.</p>
+  <div class="bluf"><b>BLUF —</b> 생산기지 분산, AI 수요예측, 신뢰성 중심 소싱은 이미 업계 표준이 되어가는 중이고, 슬로우베드도 대부분 궤도에 있습니다. 다음 단계로 참고할 만한 건 <b>CODP(반제품 지연생산)</b>와 <b>DDMRP 버퍼 설계</b> 두 가지입니다.</div>
+</div>
+
+<!-- ================= SECTION 1 : TRENDS ================= -->
+<section id="trends">
+  <div class="section-head">
+    <span class="eyebrow">01 · Industry Trends</span>
+    <h2 class="serif">가구업계가 실제로 쓰고 있는 전략</h2>
+    <p>카드를 눌러 상세 내용을 펼쳐보세요.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="tcard">
+      <span class="tag">PRODUCTION</span>
+      <h3>생산기지 분산</h3>
+      <p class="summary">단일 거점 의존을 낮추고 동남아·동유럽·북미로 생산기지를 쪼개는 흐름</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>관세·물류비 변동성에 대응해 주요 가구업체들이 단일 생산거점 대신 여러 지역에 분산 배치하는 전략을 가속화하고 있습니다. 매트리스 업계 역시 R&amp;D와 고급 부자재는 핵심 거점에 유지하되, 배송 신속성과 관세 절감을 위해 현지 생산 유닛을 별도로 두는 방식이 자리잡고 있습니다. 지금 진행 중인 국내-베트남 Dual Sourcing이 이 흐름의 초기 단계입니다.</p>
+      </details>
+    </div>
+
+    <div class="tcard">
+      <span class="tag">LOGISTICS</span>
+      <h3>물류 재설계 (Bed-in-a-Box)</h3>
+      <p class="summary">패키징을 바꿔 창고·매장 재고 자체를 줄이는 접근</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>매트리스 업계의 압축 포장은 단순 패키징 혁신이 아니라 공급망 구조 자체를 바꾸는 시도로 평가됩니다. 부피를 줄여 물류비와 창고 재고를 동시에 낮추는 원리로, 침대 프레임이나 커버류처럼 완전 압축이 어려운 품목에도 "부피 최적화"라는 원리 자체는 적용해볼 여지가 있습니다.</p>
+      </details>
+    </div>
+
+    <div class="tcard">
+      <span class="tag">FORECASTING</span>
+      <h3>AI 기반 수요예측·보충</h3>
+      <p class="summary">판매 예측이 아닌 재고 예측 중심, 이상징후 즉시 포착</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>AI 플랫폼을 활용해 유령재고 같은 이상 징후를 즉시 포착하고, 판매 예측이 아닌 재고 예측 중심으로 보충 로직을 전환하는 사례가 늘고 있습니다. 본부 SCM-ON이 정확히 같은 방향이라, 슬로우베드는 도구를 새로 만들기보다 SCM-ON 활용도를 높이는 데 집중하면 됩니다.</p>
+      </details>
+    </div>
+
+    <div class="tcard">
+      <span class="tag">SOURCING</span>
+      <h3>신뢰성 &gt; 가격</h3>
+      <p class="summary">공급업체 선정 기준이 가격에서 응답성·투명성으로 이동</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>가격 경쟁만으로는 위험하며, 신뢰성·응답성·투명성이 공급업체 선정의 결정적 요인이 되고 있다는 진단이 나옵니다. "평균 수요" 가정 대신 민첩한 생산계획과 시장·고객별 신속 대응력이 필요하다는 지적도 있는데, 이는 지금 진행 중인 Upside Flexibility 어젠다와 정확히 맞닿아 있습니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 2 : BENCHMARK ================= -->
+<section id="benchmark">
+  <div class="section-head">
+    <span class="eyebrow">02 · Cross-Industry Benchmark</span>
+    <h2 class="serif">타 업계에서 가져올 만한 것</h2>
+    <p>품목 성격(부피가 크고, 조합형 SKU가 많고, 리드타임이 긴)이 비슷한 산업에서 이미 정교화된 방법론입니다.</p>
+  </div>
+
+  <div class="bm-block">
+    <div class="bm-head"><span class="bm-num">A</span><h3>자동차 산업 — CODP (반제품 지연생산)</h3></div>
+    <p class="bm-desc">완성차업체가 부품을 표준화하고, 고객 주문이 들어오는 시점에 최종 조립을 하는 구조. "어디까지 표준 반제품으로 만들고, 어디서부터 주문에 맞출지"를 정하는 지점(CODP)이 핵심입니다.</p>
+    <div class="diagram-frame">
+      <div class="codp-flow">
+        <div class="codp-box"><div class="label">원자재</div><div class="sub">스프링선재 · 폼 · 원단</div></div>
+        <div class="codp-arrow">→</div>
+        <div class="codp-box buffer"><div class="label">반제품</div><div class="sub">프레임 골격 · 스프링 코어</div></div>
+        <div class="codp-arrow">→</div>
+        <div class="codp-box custom"><div class="label">맞춤 조립</div><div class="sub">커버 · 마감 · 사이즈</div></div>
+        <div class="codp-arrow">→</div>
+        <div class="codp-box"><div class="label">고객</div><div class="sub">배송 완료</div></div>
+      </div>
+      <div class="codp-markers">
+        <div class="marker" style="flex:1.15"></div>
+        <div class="marker" style="flex:1.15"></div>
+        <div class="marker proposed" style="flex:1.15">↑ 제안: 반제품 단계 버퍼</div>
+        <div class="marker current" style="flex:1">↑ 현재: 완제품 단계 재고</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bm-block">
+    <div class="bm-head"><span class="bm-num">B</span><h3>제조업 전반 — DDMRP 버퍼 설계</h3></div>
+    <p class="bm-desc">획일적 안전재고 대신, 품목 특성(리드타임·변동성)별로 재고 버퍼를 3구간(적색·황색·녹색)으로 나눠 동적으로 관리하는 방법론. 지금 SCP 적정재고 개념을 한 단계 정교화하는 방향입니다.</p>
+    <div class="diagram-frame">
+      <div class="ddmrp-bar">
+        <div class="zone-red">RED</div>
+        <div class="zone-yellow">YELLOW</div>
+        <div class="zone-green">GREEN</div>
+      </div>
+      <div class="ddmrp-caption">
+        <span>결품 위험 · 긴급 발주</span>
+        <span>재주문점 구간</span>
+        <span>정상 운영 구간</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bm-block">
+    <div class="bm-head"><span class="bm-num">C</span><h3>매트리스 자체 — 채널별 재고 이원화</h3></div>
+    <p class="bm-desc">같은 카테고리 안에서도 리테일과 DTC/이커머스는 완전히 다른 재고 모델로 운영됩니다.</p>
+    <div class="diagram-frame">
+      <div class="pp-grid">
+        <div class="pp-col push">
+          <h4>PUSH — 전통 리테일</h4>
+          <p>브랜드가 유통업체·대리점에 미리 밀어내고, 유통이 재고·진열·판매를 관리. 거래 조건과 매대 확보가 핵심.</p>
+        </div>
+        <div class="pp-col pull">
+          <h4>PULL — DTC/이커머스</h4>
+          <p>브랜드가 재고를 직접 들고 주문 후 이행. 검색 순위·리뷰·마케팅이 디지털 매대 역할을 대신함.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 3 : PRIORITY QUADRANT ================= -->
+<section id="priority">
+  <div class="section-head">
+    <span class="eyebrow">03 · Priority Matrix</span>
+    <h2 class="serif">뭐부터 검토할까</h2>
+    <p>기대 효과 대비 실행 난이도로 다섯 가지 후보를 배치했습니다. 정확한 좌표보다 상대적 위치 참고용입니다.</p>
+  </div>
+
+  <div class="quad-wrap">
+    <svg viewBox="0 0 600 420" width="100%" style="max-width:600px; display:block; margin:0 auto;">
+      <!-- quadrant background labels -->
+      <text x="80" y="60" font-size="11" fill="#3a4250" font-family="JetBrains Mono, monospace">우선 착수</text>
+      <text x="460" y="60" font-size="11" fill="#3a4250" font-family="JetBrains Mono, monospace" text-anchor="end">전략적 베팅</text>
+      <text x="80" y="365" font-size="11" fill="#3a4250" font-family="JetBrains Mono, monospace">참고만</text>
+      <text x="460" y="365" font-size="11" fill="#3a4250" font-family="JetBrains Mono, monospace" text-anchor="end">신중 검토</text>
+
+      <!-- axes -->
+      <line x1="60" y1="40" x2="60" y2="380" stroke="#2a3038" stroke-width="1"/>
+      <line x1="60" y1="380" x2="560" y2="380" stroke="#2a3038" stroke-width="1"/>
+      <line x1="310" y1="40" x2="310" y2="380" stroke="#2a3038" stroke-width="1" stroke-dasharray="3 4"/>
+      <line x1="60" y1="210" x2="560" y2="210" stroke="#2a3038" stroke-width="1" stroke-dasharray="3 4"/>
+
+      <text x="310" y="405" font-size="11" fill="#6b727d" text-anchor="middle" font-family="JetBrains Mono, monospace">실행 난이도 →</text>
+      <text x="30" y="210" font-size="11" fill="#6b727d" text-anchor="middle" font-family="JetBrains Mono, monospace" transform="rotate(-90 30 210)">기대 효과 →</text>
+
+      <!-- points -->
+      <!-- SCM-ON 설계 참여 : effort3 impact8 -->
+      <circle cx="210" cy="108" r="7" fill="#e8b54d"/>
+      <text x="210" y="92" font-size="12" fill="#edeae3" text-anchor="middle">SCM-ON 설계 참여</text>
+
+      <!-- 카테고리별 소싱 다변화 : effort5.5 impact8 -->
+      <circle cx="335" cy="108" r="7" fill="#6fa8a0"/>
+      <text x="335" y="92" font-size="12" fill="#edeae3" text-anchor="middle">소싱 다변화</text>
+
+      <!-- DDMRP 버퍼 세분화 : effort7 impact7 -->
+      <circle cx="410" cy="142" r="7" fill="#6fa8a0"/>
+      <text x="410" y="160" font-size="12" fill="#edeae3" text-anchor="middle">DDMRP 버퍼 세분화</text>
+
+      <!-- CODP/반제품화 : effort8 impact9 -->
+      <circle cx="460" cy="74" r="7" fill="#c97b84"/>
+      <text x="460" y="58" font-size="12" fill="#edeae3" text-anchor="middle">CODP·반제품화</text>
+
+      <!-- 채널 이원화 : effort4 impact5 -->
+      <circle cx="260" cy="210" r="7" fill="#9aa1ac"/>
+      <text x="260" y="228" font-size="12" fill="#edeae3" text-anchor="middle">채널별 재고 이원화</text>
+    </svg>
+
+    <div class="quad-legend">
+      <span><span class="dot" style="background:#e8b54d"></span>즉시 착수 후보</span>
+      <span><span class="dot" style="background:#6fa8a0"></span>단계적 확장</span>
+      <span><span class="dot" style="background:#c97b84"></span>장기 전략 과제</span>
+      <span><span class="dot" style="background:#9aa1ac"></span>검토 단계</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 4 : MAPPING TABLE ================= -->
+<section id="mapping">
+  <div class="section-head">
+    <span class="eyebrow">04 · Slowbed Mapping</span>
+    <h2 class="serif">지금 하는 일과 연결하면</h2>
+    <p>업계 벤치마크를 슬로우베드의 현재 작업과 다음 단계로 매핑했습니다.</p>
+  </div>
+
+  <div class="table-scroll">
+    <table class="map-table">
+      <thead>
+        <tr><th>벤치마크</th><th>슬로우베드 현재</th><th>다음 단계 아이디어</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bench">생산기지 분산</td>
+          <td class="now">Dual Sourcing (국내–베트남)</td>
+          <td class="next">카테고리별(원단·스프링·부자재) 소싱 다변화를 포트폴리오 관점으로 확장</td>
+        </tr>
+        <tr>
+          <td class="bench">CODP / 모듈화</td>
+          <td class="now">(미착수)</td>
+          <td class="next">프레임 골격·스프링 코어 반제품화 가능성 검토, OEM/ODM 설계와 함께 논의</td>
+        </tr>
+        <tr>
+          <td class="bench">DDMRP 버퍼</td>
+          <td class="now">SCP 적정재고, PLC 전환 트리거</td>
+          <td class="next">품목군별 버퍼 프로파일 세분화 (리드타임·변동성 기준)</td>
+        </tr>
+        <tr>
+          <td class="bench">AI 수요예측</td>
+          <td class="now">SCM-ON (본부 주도)</td>
+          <td class="next">도메인 지식을 SCM-ON 설계에 반영하는 참여형 역할로 전환</td>
+        </tr>
+        <tr>
+          <td class="bench">채널 이원화</td>
+          <td class="now">(부분 검토 필요)</td>
+          <td class="next">온/오프라인 채널별 재고 정책 분리 여부 타당성 검토</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================= SECTION 5 : BEYOND INVENTORY ================= -->
+<section id="beyond">
+  <div class="section-head">
+    <span class="eyebrow" style="color:var(--rose)">05 · Beyond Inventory</span>
+    <h2 class="serif">재고를 넘어선 관리포인트</h2>
+    <p>앞선 네 섹션은 전부 "재고"라는 하나의 결과를 다루는 관점이었습니다. 아래 네 가지는 그 결과를 만드는 상류 변수 자체를 관리 대상으로 삼는, 결이 다른 축입니다.</p>
+  </div>
+
+  <div class="lens-shift"><b>관점 전환 —</b> "얼마나 들고 갈까"가 아니라 "왜 그만큼 필요해졌는가"를 만드는 변수(속도, 관계, 순환, 탄력성)를 직접 관리 대상으로 놓는 접근입니다.</div>
+
+  <div class="card-grid">
+    <div class="tcard">
+      <span class="tag rose">SPEED</span>
+      <h3>속도(리드타임)를 1차 지표로</h3>
+      <p class="summary">재고는 결과, 리드타임은 원인 — Little's Law 기반 접근</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>재고와 리드타임은 수학적으로 묶여 있습니다(재고 = 처리량 × 흐름시간). 리드타임을 줄이면 재고는 자동으로 줄어듭니다. 생산 리드타임뿐 아니라 <b style="color:var(--text)">정보 리드타임</b>(발주 결정까지 걸리는 시간, 승인 프로세스 지연)까지 관리 대상으로 삼으면, "얼마나 가져갈까"가 아니라 "어디서 시간이 새고 있나"를 찾는 진단으로 질문 자체가 바뀝니다.</p>
+      </details>
+      <div class="eq-card">
+        <span class="eq">재고 = 처리량 × 리드타임</span>
+        <span class="eq-note">(Little's Law) — 리드타임이 줄면 재고는 같은 서비스 수준에서도 자동으로 줄어듭니다</span>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <span class="tag rose">SUPPLIER</span>
+      <h3>공급업체 관계 등급화</h3>
+      <p class="summary">거래적 대응에서 사전 설계된 파트너십으로</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>지금까지 나온 공급업체 이슈(JS컴퍼니 납기, Linak 스펙변경, 시어서커 MOQ)는 전부 문제가 터진 뒤 대응하는 거래적 관계였습니다. 매출 기여도 × 리스크로 등급을 나누고, 최상위 등급은 분기별 사업계획을 공유하거나 원자재 조달 리스크까지 들여다보는(N-tier 가시성) 수준으로 격상하는 접근입니다.</p>
+      </details>
+      <div class="seg-matrix">
+        <svg viewBox="0 0 300 220" width="100%" style="max-width:300px; display:block;">
+          <line x1="40" y1="20" x2="40" y2="190" stroke="#2a3038" stroke-width="1"/>
+          <line x1="40" y1="190" x2="280" y2="190" stroke="#2a3038" stroke-width="1"/>
+          <line x1="160" y1="20" x2="160" y2="190" stroke="#2a3038" stroke-width="1" stroke-dasharray="3 4"/>
+          <line x1="40" y1="105" x2="280" y2="105" stroke="#2a3038" stroke-width="1" stroke-dasharray="3 4"/>
+          <text x="200" y="45" font-size="10.5" fill="#c97b84" font-family="JetBrains Mono, monospace">전략적 파트너</text>
+          <text x="60" y="45" font-size="10.5" fill="#6b727d" font-family="JetBrains Mono, monospace">관리 필요</text>
+          <text x="60" y="180" font-size="10.5" fill="#6b727d" font-family="JetBrains Mono, monospace">일반 거래</text>
+          <text x="180" y="180" font-size="10.5" fill="#6b727d" font-family="JetBrains Mono, monospace">대체 검토</text>
+          <text x="160" y="210" font-size="10.5" fill="#6b727d" text-anchor="middle" font-family="JetBrains Mono, monospace">매출 기여도 →</text>
+          <text x="16" y="105" font-size="10.5" fill="#6b727d" text-anchor="middle" font-family="JetBrains Mono, monospace" transform="rotate(-90 16 105)">리스크 →</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="tcard">
+      <span class="tag rose">CIRCULAR</span>
+      <h3>순환경제 / 역물류</h3>
+      <p class="summary">보내는 것만이 아니라 돌아오는 것도 관리 대상으로</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>가구업계에서 폐기·리퍼비시·회수 프로그램을 신제품 출시 못지않게 신경 쓰는 흐름이 확인됩니다. 지금은 정방향(만들어서 보내는 것)만 관리 대상인데, 반품·폐가구 수거·파손품 회수 같은 역방향 흐름을 별도로 잡으면 새로운 관리 영역이 열립니다. 매트리스는 폐기 규제가 점점 까다로워지는 카테고리라 선제 대응의 가치가 있습니다.</p>
+      </details>
+    </div>
+
+    <div class="tcard">
+      <span class="tag rose">ELASTICITY</span>
+      <h3>캐파 탄력성 지표화</h3>
+      <p class="summary">얼마나 확보했나가 아니라 얼마나 빨리 늘리고 줄일 수 있나</p>
+      <details>
+        <summary>더 보기</summary>
+        <p>본부 Resilience 과제의 "2주~한 달 내 캐파 확충" 개념을 라인·카테고리별로 점수화하는 접근입니다. "탄력성 점수"를 매겨두면, Resilience 논의에서 어느 라인이 취약한지 감이 아니라 숫자로 짚을 수 있습니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>SLOWBED SCM REFERENCE · 2027 PLANNING</span>
+  <span>Compiled 2026.07</span>
+</footer>
+
+</body>
+</html>
